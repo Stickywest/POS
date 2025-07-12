@@ -1,154 +1,300 @@
 import { MenuItemType } from "@/components/pos/MenuItem";
 
 export const menuCategories = [
-  "Appetizers", 
-  "Main Courses", 
-  "Seafood", 
-  "Beverages", 
-  "Desserts"
+  "Hot Beverages", 
+  "Snacks", 
+  "Soft Drinks", 
+  "Main Dishes", 
+  "Accompaniments",
+  "Vegetables"
 ];
 
 export const menuItems: MenuItemType[] = [
-  // Appetizers
+  // Hot Beverages
   {
-    id: "app1",
-    name: "Samosas",
-    price: 250,
-    category: "Appetizers",
-    description: "Crispy pastries filled with spiced vegetables or meat"
+    id: "hb1",
+    name: "African Mixed Tea",
+    price: 100,
+    category: "Hot Beverages"
   },
   {
-    id: "app2",
-    name: "Bhajias",
-    price: 200,
-    category: "Appetizers",
-    description: "Deep-fried potato fritters with Swahili spices"
+    id: "hb2",
+    name: "Black Coffee",
+    price: 100,
+    category: "Hot Beverages"
   },
   {
-    id: "app3",
-    name: "Kachumbari",
-    price: 180,
-    category: "Appetizers",
-    description: "Fresh tomato and onion salad with lime dressing"
-  },
-  
-  // Main Courses
-  {
-    id: "main1",
-    name: "Pilau Rice",
-    price: 650,
-    category: "Main Courses",
-    description: "Aromatic spiced rice with tender meat pieces"
+    id: "hb3",
+    name: "White Coffee",
+    price: 100,
+    category: "Hot Beverages"
   },
   {
-    id: "main2",
-    name: "Ugali & Sukuma Wiki",
-    price: 350,
-    category: "Main Courses",
-    description: "Traditional maize meal with sautéed collard greens"
+    id: "hb4",
+    name: "Drinking Chocolate",
+    price: 100,
+    category: "Hot Beverages"
   },
   {
-    id: "main3",
-    name: "Nyama Choma",
-    price: 850,
-    category: "Main Courses",
-    description: "Grilled meat served with ugali and vegetables"
+    id: "hb5",
+    name: "Lemon Tea",
+    price: 100,
+    category: "Hot Beverages"
   },
   {
-    id: "main4",
-    name: "Chicken Curry",
-    price: 750,
-    category: "Main Courses",
-    description: "Tender chicken in coconut curry sauce"
-  },
-  
-  // Seafood
-  {
-    id: "sea1",
-    name: "Grilled Fish",
-    price: 950,
-    category: "Seafood",
-    description: "Fresh catch of the day grilled with herbs"
+    id: "hb6",
+    name: "Glass of Milk",
+    price: 100,
+    category: "Hot Beverages"
   },
   {
-    id: "sea2",
-    name: "Prawns in Coconut",
-    price: 1200,
-    category: "Seafood",
-    description: "Jumbo prawns cooked in coconut curry"
+    id: "hb7",
+    name: "Porridge / Uji",
+    price: 100,
+    category: "Hot Beverages"
   },
+
+  // Snacks
   {
-    id: "sea3",
-    name: "Octopus Curry",
-    price: 1100,
-    category: "Seafood",
-    description: "Tender octopus in traditional curry sauce"
-  },
-  {
-    id: "sea4",
-    name: "Fish & Chips",
-    price: 850,
-    category: "Seafood",
-    description: "Crispy fried fish with potato chips"
-  },
-  
-  // Beverages
-  {
-    id: "bev1",
-    name: "Tusker Beer",
-    price: 300,
-    category: "Beverages",
-    description: "Kenya's premium lager beer"
-  },
-  {
-    id: "bev2",
-    name: "Dawa Cocktail",
-    price: 450,
-    category: "Beverages",
-    description: "Honey, lime, vodka - Kenya's signature cocktail"
-  },
-  {
-    id: "bev3",
-    name: "Fresh Coconut Water",
-    price: 200,
-    category: "Beverages",
-    description: "Fresh coconut water straight from the shell"
-  },
-  {
-    id: "bev4",
-    name: "Mango Juice",
-    price: 250,
-    category: "Beverages",
-    description: "Freshly squeezed mango juice"
-  },
-  {
-    id: "bev5",
-    name: "Masala Tea",
-    price: 150,
-    category: "Beverages",
-    description: "Spiced tea with milk and aromatic spices"
-  },
-  
-  // Desserts
-  {
-    id: "des1",
-    name: "Coconut Ice Cream",
-    price: 350,
-    category: "Desserts",
-    description: "Homemade coconut ice cream with tropical fruits"
-  },
-  {
-    id: "des2",
+    id: "sn1",
     name: "Mandazi",
-    price: 150,
-    category: "Desserts",
-    description: "Sweet fried bread served with honey"
+    price: 50,
+    category: "Snacks"
   },
   {
-    id: "des3",
-    name: "Fruit Salad",
+    id: "sn2",
+    name: "Sweet Potatoes",
+    price: 100,
+    category: "Snacks"
+  },
+  {
+    id: "sn3",
+    name: "Arrow Roots",
+    price: 100,
+    category: "Snacks"
+  },
+  {
+    id: "sn4",
+    name: "Sausage",
+    price: 100,
+    category: "Snacks"
+  },
+  {
+    id: "sn5",
+    name: "Toast",
+    price: 50,
+    category: "Snacks"
+  },
+  {
+    id: "sn6",
+    name: "Matoke",
+    price: 150,
+    category: "Snacks"
+  },
+  {
+    id: "sn7",
+    name: "Potatoes Wedges",
+    price: 150,
+    category: "Snacks"
+  },
+  {
+    id: "sn8",
+    name: "Samosa",
+    price: 50,
+    category: "Snacks"
+  },
+  {
+    id: "sn9",
+    name: "Pancakes",
+    price: 150,
+    category: "Snacks"
+  },
+  {
+    id: "sn10",
+    name: "Eggs",
+    price: 100,
+    category: "Snacks"
+  },
+
+  // Soft Drinks
+  {
+    id: "sd1",
+    name: "Fresh Juices",
+    price: 150,
+    category: "Soft Drinks"
+  },
+  {
+    id: "sd2",
+    name: "Mineral Water",
+    price: 100,
+    category: "Soft Drinks"
+  },
+  {
+    id: "sd3",
+    name: "Soda",
+    price: 100,
+    category: "Soft Drinks"
+  },
+  {
+    id: "sd4",
+    name: "Delmonte",
+    price: 350,
+    category: "Soft Drinks"
+  },
+
+  // Main Dishes
+  {
+    id: "md1",
+    name: "Chicken Wet Fry",
+    price: 1400,
+    category: "Main Dishes"
+  },
+  {
+    id: "md2",
+    name: "Beef Stew",
+    price: 1000,
+    category: "Main Dishes"
+  },
+  {
+    id: "md3",
+    name: "Dry Fry Beef",
+    price: 1000,
+    category: "Main Dishes"
+  },
+  {
+    id: "md4",
+    name: "Deep Fried Kienyeji Chicken",
+    price: 1400,
+    category: "Main Dishes"
+  },
+  {
+    id: "md5",
+    name: "Deep Fried Broiler Chicken",
+    price: 1000,
+    category: "Main Dishes"
+  },
+  {
+    id: "md6",
+    name: "Pan Fried Fish",
+    price: 400,
+    category: "Main Dishes"
+  },
+  {
+    id: "md7",
+    name: "Full Kienyeji Chicken",
+    price: 1400,
+    category: "Main Dishes"
+  },
+  {
+    id: "md8",
+    name: "½ Kienyeji Chicken",
+    price: 700,
+    category: "Main Dishes"
+  },
+  {
+    id: "md9",
+    name: "¼ Kienyeji Chicken",
+    price: 350,
+    category: "Main Dishes"
+  },
+  {
+    id: "md10",
+    name: "Full Broiler Chicken",
+    price: 1000,
+    category: "Main Dishes"
+  },
+  {
+    id: "md11",
+    name: "½ Broiler Chicken",
+    price: 500,
+    category: "Main Dishes"
+  },
+  {
+    id: "md12",
+    name: "¼ Broiler Chicken",
+    price: 250,
+    category: "Main Dishes"
+  },
+
+  // Accompaniments
+  {
+    id: "ac1",
+    name: "Steamed Rice",
+    price: 100,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac2",
+    name: "Mashed Potatoes",
+    price: 100,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac3",
+    name: "Chapati",
+    price: 50,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac4",
+    name: "Ugali",
+    price: 150,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac5",
+    name: "Roast Potatoes",
+    price: 150,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac6",
+    name: "Matoke",
+    price: 150,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac7",
+    name: "Pilau",
     price: 300,
-    category: "Desserts",
-    description: "Fresh tropical fruit mix with lime dressing"
+    category: "Accompaniments"
+  },
+  {
+    id: "ac8",
+    name: "Spaghetti",
+    price: 350,
+    category: "Accompaniments"
+  },
+  {
+    id: "ac9",
+    name: "Mukimo",
+    price: 300,
+    category: "Accompaniments"
+  },
+
+  // Vegetables
+  {
+    id: "vg1",
+    name: "Spinach",
+    price: 50,
+    category: "Vegetables"
+  },
+  {
+    id: "vg2",
+    name: "Cabbages",
+    price: 50,
+    category: "Vegetables"
+  },
+  {
+    id: "vg3",
+    name: "Managu",
+    price: 150,
+    category: "Vegetables"
+  },
+  {
+    id: "vg4",
+    name: "Sukuma Wiki",
+    price: 50,
+    category: "Vegetables"
   }
 ];
