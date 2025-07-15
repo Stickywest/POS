@@ -4,7 +4,10 @@ import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, CreditCard, Printer } from "lucide-react";
 import { MenuItemType } from "./MenuItem";
 
-export interface CartItem extends MenuItemType {
+export interface CartItem {
+  id: string;
+  name: string;
+  price: number;
   quantity: number;
 }
 
@@ -14,9 +17,10 @@ interface CartProps {
   onRemoveItem: (id: string) => void;
   onCheckout: () => void;
   onPrintReceipt: () => void;
+  loading?: boolean;
 }
 
-export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrintReceipt }: CartProps) {
+export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrintReceipt, loading = false }: CartProps) {
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const tax = subtotal * 0.16; // 16% VAT
   const total = subtotal + tax;
@@ -102,9 +106,10 @@ export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrin
               onClick={onCheckout} 
               className="w-full" 
               size="lg"
+              disabled={loading}
             >
               <CreditCard className="mr-2 h-5 w-5" />
-              Process Payment
+              {loading ? "Processing..." : "Process Payment"}
             </Button>
             
             <Button 

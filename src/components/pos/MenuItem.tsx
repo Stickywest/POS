@@ -8,7 +8,8 @@ export interface MenuItemType {
   price: number;
   category: string;
   description?: string;
-  image?: string;
+  image_url?: string;
+  available?: boolean;
 }
 
 interface MenuItemProps {
@@ -20,8 +21,8 @@ export function MenuItem({ item, onAddToCart }: MenuItemProps) {
   return (
     <Card className="p-4 hover:shadow-md transition-shadow cursor-pointer">
       <div className="aspect-square bg-muted rounded-lg mb-3 flex items-center justify-center">
-        {item.image ? (
-          <img src={item.image} alt={item.name} className="w-full h-full object-cover rounded-lg" />
+        {item.image_url ? (
+          <img src={item.image_url} alt={item.name} className="w-full h-full object-cover rounded-lg" />
         ) : (
           <div className="text-muted-foreground text-lg font-semibold">
             {item.name.charAt(0)}

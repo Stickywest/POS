@@ -1,17 +1,40 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Header } from "@/components/pos/Header";
 import { MenuCategory } from "@/components/pos/MenuCategory";
-import { MenuItem, MenuItemType } from "@/components/pos/MenuItem";
+import { MenuItem } from "@/components/pos/MenuItem";
 import { Cart, CartItem } from "@/components/pos/Cart";
 import { Receipt } from "@/components/pos/Receipt";
-import { menuCategories, menuItems } from "@/data/menuData";
+import { useMenuItems, MenuItemType } from "@/hooks/useMenuItems";
+import { useOrders } from "@/hooks/useOrders";
+import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { LogOut, Loader2 } from "lucide-react";
 
 const Index = () => {
-  const [activeCategory, setActiveCategory] = useState("Appetizers");
+  const { user, cashier, loading: authLoading, signOut } = useAuth();
+  const { menuItems, categories, loading: menuLoading } = useMenuItems();
+  const { createOrder, loading: orderLoading } = useOrders();
+  const navigate = useNavigate();
+  const [activeCategory, setActiveCategory] = useState("");
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [currentTime, setCurrentTime] = useState("");
   const { toast } = useToast();
+
+  // Redirect to auth if not logged in
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate("/auth");
+    }
+  }, [user, authLoading, navigate]);
+
+  // Set initial active category when categories load
+  useEffect(() => {
+    if (categories.length > 0 && !activeCategory) {
+      setActiveCategory(categories[0]);
+    }
+  }, [categories, activeCategory]);
 
   // Update current time
   useEffect(() => {
@@ -73,19 +96,15 @@ const Index = () => {
     });
   };
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (cartItems.length === 0) return;
     
-    // Simulate payment processing
-    toast({
-      title: "Payment Processed",
-      description: "Order completed successfully!",
-    });
-    
-    // Clear cart after successful payment
-    setTimeout(() => {
+    try {
+      const order = await createOrder(cartItems);
       setCartItems([]);
-    }, 2000);
+    } catch (error) {
+      // Error handling is done in useOrders hook
+    }
   };
 
   const handlePrintReceipt = () => {
@@ -97,25 +116,52 @@ const Index = () => {
     const { printReceipt } = Receipt({
       items: cartItems,
       orderNumber,
-      cashierName: "John Doe",
+      cashierName: cashier?.name || "Cashier",
       timestamp
     });
     
     printReceipt();
   };
 
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/auth");
+  };
+
+  if (authLoading || menuLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Header 
-        currentTime={currentTime} 
-        cashierName="John Doe" 
-      />
+      <div className="flex items-center justify-between p-4 border-b">
+        <Header 
+          currentTime={currentTime} 
+          cashierName={cashier?.name || "Cashier"} 
+        />
+        <Button 
+          variant="outline" 
+          onClick={handleSignOut}
+          className="flex items-center gap-2"
+        >
+          <LogOut className="h-4 w-4" />
+          Sign Out
+        </Button>
+      </div>
       
       <div className="flex-1 flex">
         {/* Menu Section */}
         <div className="flex-1 flex flex-col">
           <MenuCategory
-            categories={menuCategories}
+            categories={categories}
             activeCategory={activeCategory}
             onCategoryChange={setActiveCategory}
           />
@@ -141,6 +187,7 @@ const Index = () => {
             onRemoveItem={removeItem}
             onCheckout={handleCheckout}
             onPrintReceipt={handlePrintReceipt}
+            loading={orderLoading}
           />
         </div>
       </div>
