@@ -21,6 +21,7 @@ export type Database = {
           employee_id: string | null
           id: string
           name: string
+          role: Database["public"]["Enums"]["user_role"] | null
           updated_at: string
           user_id: string | null
         }
@@ -30,6 +31,7 @@ export type Database = {
           employee_id?: string | null
           id?: string
           name: string
+          role?: Database["public"]["Enums"]["user_role"] | null
           updated_at?: string
           user_id?: string | null
         }
@@ -39,8 +41,36 @@ export type Database = {
           employee_id?: string | null
           id?: string
           name?: string
+          role?: Database["public"]["Enums"]["user_role"] | null
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      daily_sales: {
+        Row: {
+          created_at: string
+          id: string
+          sale_date: string
+          total_orders: number | null
+          total_revenue: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          sale_date?: string
+          total_orders?: number | null
+          total_revenue?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          sale_date?: string
+          total_orders?: number | null
+          total_revenue?: number | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -184,9 +214,13 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      get_user_role: {
+        Args: { user_uuid: string }
+        Returns: Database["public"]["Enums"]["user_role"]
+      }
     }
     Enums: {
-      [_ in never]: never
+      user_role: "admin" | "cashier"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -313,6 +347,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      user_role: ["admin", "cashier"],
+    },
   },
 } as const
