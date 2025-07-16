@@ -22,12 +22,14 @@ const Index = () => {
   const [currentTime, setCurrentTime] = useState("");
   const { toast } = useToast();
 
-  // Redirect to auth if not logged in
+  // Redirect to auth if not logged in, or redirect admin to dashboard
   useEffect(() => {
     if (!authLoading && !user) {
       navigate("/auth");
+    } else if (cashier && cashier.role === 'admin') {
+      navigate("/admin");
     }
-  }, [user, authLoading, navigate]);
+  }, [user, cashier, authLoading, navigate]);
 
   // Set initial active category when categories load
   useEffect(() => {
