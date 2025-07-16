@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { AdminSetup } from "@/components/admin/AdminSetup";
+
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -82,9 +82,6 @@ const Auth = () => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-2xl space-y-6">
-        {/* Admin Setup Section */}
-        <AdminSetup />
-        
         {/* Authentication Section */}
         <Tabs defaultValue="login" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
