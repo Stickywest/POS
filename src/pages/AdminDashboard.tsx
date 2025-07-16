@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { LogOut, Users, ShoppingBag, TrendingUp, Plus } from "lucide-react";
+import { UserManagement } from "@/components/admin/UserManagement";
+import { LogOut, Users, ShoppingBag, TrendingUp, Settings, BarChart3 } from "lucide-react";
 
 const AdminDashboard = () => {
   const { user, cashier, signOut } = useAuth();
@@ -170,52 +171,43 @@ const AdminDashboard = () => {
           </Card>
         </div>
 
-        {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Staff Management</CardTitle>
-              <CardDescription>
-                Create and manage cashier and manager accounts
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full" onClick={() => navigate("/auth")}>
-                <Plus className="h-4 w-4 mr-2" />
-                Create New Account
-              </Button>
-            </CardContent>
-          </Card>
+        {/* Management Sections */}
+        <div className="space-y-6">
+          {/* User Management */}
+          <UserManagement />
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Menu Management</CardTitle>
-              <CardDescription>
-                Add, edit, and manage menu items and categories
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full" variant="outline" disabled>
-                <Plus className="h-4 w-4 mr-2" />
-                Manage Menu (Coming Soon)
-              </Button>
-            </CardContent>
-          </Card>
+          {/* Quick Actions */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Menu Management</CardTitle>
+                <CardDescription>
+                  Add, edit, and manage menu items and categories
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button className="w-full" variant="outline" disabled>
+                  <Settings className="h-4 w-4 mr-2" />
+                  Manage Menu (Coming Soon)
+                </Button>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Sales Reports</CardTitle>
-              <CardDescription>
-                View detailed sales reports and analytics
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full" variant="outline" disabled>
-                <TrendingUp className="h-4 w-4 mr-2" />
-                View Reports (Coming Soon)
-              </Button>
-            </CardContent>
-          </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Sales Reports</CardTitle>
+                <CardDescription>
+                  View detailed sales reports and analytics
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button className="w-full" variant="outline" disabled>
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  View Reports (Coming Soon)
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </div>
