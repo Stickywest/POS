@@ -74,6 +74,117 @@ export type Database = {
         }
         Relationships: []
       }
+      facilities: {
+        Row: {
+          amenities: string[] | null
+          available: boolean
+          capacity: number | null
+          created_at: string
+          description: string | null
+          facility_type: Database["public"]["Enums"]["facility_type"]
+          id: string
+          name: string
+          price_per_hour: number | null
+          updated_at: string
+        }
+        Insert: {
+          amenities?: string[] | null
+          available?: boolean
+          capacity?: number | null
+          created_at?: string
+          description?: string | null
+          facility_type: Database["public"]["Enums"]["facility_type"]
+          id?: string
+          name: string
+          price_per_hour?: number | null
+          updated_at?: string
+        }
+        Update: {
+          amenities?: string[] | null
+          available?: boolean
+          capacity?: number | null
+          created_at?: string
+          description?: string | null
+          facility_type?: Database["public"]["Enums"]["facility_type"]
+          id?: string
+          name?: string
+          price_per_hour?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      facility_bookings: {
+        Row: {
+          booking_date: string
+          created_at: string
+          created_by: string | null
+          duration_hours: number
+          end_time: string
+          facility_id: string
+          guest_email: string | null
+          guest_name: string
+          guest_phone: string | null
+          id: string
+          rate_per_hour: number
+          special_requests: string | null
+          start_time: string
+          status: Database["public"]["Enums"]["booking_status"]
+          total_amount: number
+          updated_at: string
+        }
+        Insert: {
+          booking_date: string
+          created_at?: string
+          created_by?: string | null
+          duration_hours: number
+          end_time: string
+          facility_id: string
+          guest_email?: string | null
+          guest_name: string
+          guest_phone?: string | null
+          id?: string
+          rate_per_hour: number
+          special_requests?: string | null
+          start_time: string
+          status?: Database["public"]["Enums"]["booking_status"]
+          total_amount: number
+          updated_at?: string
+        }
+        Update: {
+          booking_date?: string
+          created_at?: string
+          created_by?: string | null
+          duration_hours?: number
+          end_time?: string
+          facility_id?: string
+          guest_email?: string | null
+          guest_name?: string
+          guest_phone?: string | null
+          id?: string
+          rate_per_hour?: number
+          special_requests?: string | null
+          start_time?: string
+          status?: Database["public"]["Enums"]["booking_status"]
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "facility_bookings_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "cashiers"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "facility_bookings_facility_id_fkey"
+            columns: ["facility_id"]
+            isOneToOne: false
+            referencedRelation: "facilities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       menu_items: {
         Row: {
           available: boolean | null
@@ -205,6 +316,123 @@ export type Database = {
           },
         ]
       }
+      room_bookings: {
+        Row: {
+          adults: number
+          check_in_date: string
+          check_out_date: string
+          children: number
+          created_at: string
+          created_by: string | null
+          guest_email: string | null
+          guest_name: string
+          guest_phone: string | null
+          id: string
+          rate_per_night: number
+          room_id: string
+          special_requests: string | null
+          status: Database["public"]["Enums"]["booking_status"]
+          total_amount: number
+          total_nights: number
+          updated_at: string
+        }
+        Insert: {
+          adults?: number
+          check_in_date: string
+          check_out_date: string
+          children?: number
+          created_at?: string
+          created_by?: string | null
+          guest_email?: string | null
+          guest_name: string
+          guest_phone?: string | null
+          id?: string
+          rate_per_night: number
+          room_id: string
+          special_requests?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          total_amount: number
+          total_nights: number
+          updated_at?: string
+        }
+        Update: {
+          adults?: number
+          check_in_date?: string
+          check_out_date?: string
+          children?: number
+          created_at?: string
+          created_by?: string | null
+          guest_email?: string | null
+          guest_name?: string
+          guest_phone?: string | null
+          id?: string
+          rate_per_night?: number
+          room_id?: string
+          special_requests?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          total_amount?: number
+          total_nights?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_bookings_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "cashiers"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "room_bookings_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rooms: {
+        Row: {
+          amenities: string[] | null
+          created_at: string
+          description: string | null
+          floor_number: number | null
+          id: string
+          max_occupancy: number
+          price_per_night: number
+          room_number: string
+          room_type: Database["public"]["Enums"]["room_type"]
+          status: Database["public"]["Enums"]["room_status"]
+          updated_at: string
+        }
+        Insert: {
+          amenities?: string[] | null
+          created_at?: string
+          description?: string | null
+          floor_number?: number | null
+          id?: string
+          max_occupancy: number
+          price_per_night: number
+          room_number: string
+          room_type: Database["public"]["Enums"]["room_type"]
+          status?: Database["public"]["Enums"]["room_status"]
+          updated_at?: string
+        }
+        Update: {
+          amenities?: string[] | null
+          created_at?: string
+          description?: string | null
+          floor_number?: number | null
+          id?: string
+          max_occupancy?: number
+          price_per_night?: number
+          room_number?: string
+          room_type?: Database["public"]["Enums"]["room_type"]
+          status?: Database["public"]["Enums"]["room_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -220,6 +448,15 @@ export type Database = {
       }
     }
     Enums: {
+      booking_status:
+        | "pending"
+        | "confirmed"
+        | "checked_in"
+        | "checked_out"
+        | "cancelled"
+      facility_type: "swimming_pool" | "conference_room" | "gym" | "spa"
+      room_status: "available" | "occupied" | "maintenance" | "reserved"
+      room_type: "single" | "twin" | "triple" | "executive"
       user_role: "admin" | "cashier"
     }
     CompositeTypes: {
@@ -348,6 +585,16 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      booking_status: [
+        "pending",
+        "confirmed",
+        "checked_in",
+        "checked_out",
+        "cancelled",
+      ],
+      facility_type: ["swimming_pool", "conference_room", "gym", "spa"],
+      room_status: ["available", "occupied", "maintenance", "reserved"],
+      room_type: ["single", "twin", "triple", "executive"],
       user_role: ["admin", "cashier"],
     },
   },

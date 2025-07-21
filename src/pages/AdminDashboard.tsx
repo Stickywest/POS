@@ -2,11 +2,15 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { UserManagement } from "@/components/admin/UserManagement";
-import { LogOut, Users, ShoppingBag, TrendingUp, Settings, BarChart3 } from "lucide-react";
+import { MenuManagement } from "@/components/admin/MenuManagement";
+import { SalesReport } from "@/components/admin/SalesReport";
+import { RoomManagement } from "@/components/admin/RoomManagement";
+import { LogOut, Users, ShoppingBag, TrendingUp, Menu, Hotel, BarChart, Settings } from "lucide-react";
 
 const AdminDashboard = () => {
   const { user, cashier, signOut } = useAuth();
@@ -172,43 +176,52 @@ const AdminDashboard = () => {
         </div>
 
         {/* Management Sections */}
-        <div className="space-y-6">
-          {/* User Management */}
-          <UserManagement />
+        <Tabs defaultValue="users" className="space-y-4">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="users" className="flex items-center space-x-2">
+              <Users className="h-4 w-4" />
+              <span>Users</span>
+            </TabsTrigger>
+            <TabsTrigger value="menu" className="flex items-center space-x-2">
+              <Menu className="h-4 w-4" />
+              <span>Menu</span>
+            </TabsTrigger>
+            <TabsTrigger value="rooms" className="flex items-center space-x-2">
+              <Hotel className="h-4 w-4" />
+              <span>Rooms</span>
+            </TabsTrigger>
+            <TabsTrigger value="reports" className="flex items-center space-x-2">
+              <BarChart className="h-4 w-4" />
+              <span>Reports</span>
+            </TabsTrigger>
+          </TabsList>
 
-          {/* Quick Actions */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <TabsContent value="users">
             <Card>
               <CardHeader>
-                <CardTitle>Menu Management</CardTitle>
+                <CardTitle>User Management</CardTitle>
                 <CardDescription>
-                  Add, edit, and manage menu items and categories
+                  Manage cashiers and their roles
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <Button className="w-full" variant="outline" disabled>
-                  <Settings className="h-4 w-4 mr-2" />
-                  Manage Menu (Coming Soon)
-                </Button>
+                <UserManagement />
               </CardContent>
             </Card>
+          </TabsContent>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Sales Reports</CardTitle>
-                <CardDescription>
-                  View detailed sales reports and analytics
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button className="w-full" variant="outline" disabled>
-                  <BarChart3 className="h-4 w-4 mr-2" />
-                  View Reports (Coming Soon)
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
+          <TabsContent value="menu">
+            <MenuManagement />
+          </TabsContent>
+
+          <TabsContent value="rooms">
+            <RoomManagement />
+          </TabsContent>
+
+          <TabsContent value="reports">
+            <SalesReport />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
