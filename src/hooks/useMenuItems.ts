@@ -9,6 +9,7 @@ export interface MenuItemType {
   description?: string;
   image_url?: string;
   available?: boolean;
+  service_type?: 'per_night' | 'per_hour' | 'per_item';
 }
 
 export const useMenuItems = () => {

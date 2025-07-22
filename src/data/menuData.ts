@@ -1,4 +1,4 @@
-import { MenuItemType } from "@/components/pos/MenuItem";
+import { ServiceItemType } from "@/components/pos/ServiceItem";
 
 export const menuCategories = [
   "Hot Beverages", 
@@ -9,7 +9,7 @@ export const menuCategories = [
   "Vegetables"
 ];
 
-export const menuItems: MenuItemType[] = [
+export const menuItems: ServiceItemType[] = [
   // Hot Beverages
   {
     id: "hb1",

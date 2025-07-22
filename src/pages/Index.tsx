@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "@/components/pos/Header";
-import { MenuCategory } from "@/components/pos/MenuCategory";
-import { MenuItem } from "@/components/pos/MenuItem";
+import { ServiceCategory } from "@/components/pos/ServiceCategory";
+import { ServiceItem, ServiceItemType } from "@/components/pos/ServiceItem";
 import { Cart, CartItem } from "@/components/pos/Cart";
 import { Receipt } from "@/components/pos/Receipt";
-import { useMenuItems, MenuItemType } from "@/hooks/useMenuItems";
+import { useAllServices } from "@/hooks/useAllServices";
 import { useOrders } from "@/hooks/useOrders";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
@@ -14,7 +14,7 @@ import { LogOut, Loader2 } from "lucide-react";
 
 const Index = () => {
   const { user, cashier, loading: authLoading, signOut } = useAuth();
-  const { menuItems, categories, loading: menuLoading } = useMenuItems();
+  const { services, categories, loading: servicesLoading } = useAllServices();
   const { createOrder, loading: orderLoading } = useOrders();
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("");
@@ -54,9 +54,9 @@ const Index = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const filteredItems = menuItems.filter(item => item.category === activeCategory);
+  const filteredItems = services.filter(item => item.category === activeCategory);
 
-  const addToCart = (item: MenuItemType) => {
+  const addToCart = (item: ServiceItemType) => {
     setCartItems(prev => {
       const existingItem = prev.find(cartItem => cartItem.id === item.id);
       
@@ -130,7 +130,7 @@ const Index = () => {
     navigate("/auth");
   };
 
-  if (authLoading || menuLoading) {
+  if (authLoading || servicesLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin" />
@@ -160,9 +160,9 @@ const Index = () => {
       </div>
       
       <div className="flex-1 flex">
-        {/* Menu Section */}
+        {/* Services Section */}
         <div className="flex-1 flex flex-col">
-          <MenuCategory
+          <ServiceCategory
             categories={categories}
             activeCategory={activeCategory}
             onCategoryChange={setActiveCategory}
@@ -171,7 +171,7 @@ const Index = () => {
           <div className="flex-1 overflow-auto p-6">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {filteredItems.map((item) => (
-                <MenuItem
+                <ServiceItem
                   key={item.id}
                   item={item}
                   onAddToCart={addToCart}

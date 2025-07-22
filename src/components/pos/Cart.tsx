@@ -2,12 +2,9 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, CreditCard, Printer } from "lucide-react";
-import { MenuItemType } from "./MenuItem";
+import { ServiceItemType } from "./ServiceItem";
 
-export interface CartItem {
-  id: string;
-  name: string;
-  price: number;
+export interface CartItem extends ServiceItemType {
   quantity: number;
 }
 
@@ -41,7 +38,13 @@ export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrin
             <div key={item.id} className="flex items-center gap-3 p-3 bg-secondary/50 rounded-lg">
               <div className="flex-1">
                 <h4 className="font-medium text-sm">{item.name}</h4>
-                <p className="text-sm text-muted-foreground">KSh {item.price.toFixed(2)} each</p>
+                <p className="text-sm text-muted-foreground">
+                  KSh {item.price.toFixed(2)} 
+                  {item.service_type ? ` per ${item.service_type.replace('per_', '')}` : ' each'}
+                </p>
+                {item.type && (
+                  <p className="text-xs text-muted-foreground capitalize">{item.type}</p>
+                )}
               </div>
               
               <div className="flex items-center gap-2">

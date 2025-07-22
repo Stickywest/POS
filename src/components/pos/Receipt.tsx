@@ -72,7 +72,7 @@ export function Receipt({ items, orderNumber, cashierName, timestamp }: ReceiptP
               <span>KSh ${(item.price * item.quantity).toFixed(2)}</span>
             </div>
             <div style="font-size: 10px; color: #666;">
-              @ KSh ${item.price.toFixed(2)} each
+              @ KSh ${item.price.toFixed(2)} ${item.service_type ? 'per ' + item.service_type.replace('per_', '') : 'each'}
             </div>
           `).join('')}
         </div>

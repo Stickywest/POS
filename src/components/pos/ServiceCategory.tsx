@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 
-interface MenuCategoryProps {
+interface ServiceCategoryProps {
   categories: string[];
   activeCategory: string;
   onCategoryChange: (category: string) => void;
 }
 
-export function MenuCategory({ categories, activeCategory, onCategoryChange }: MenuCategoryProps) {
+export function ServiceCategory({ categories, activeCategory, onCategoryChange }: ServiceCategoryProps) {
   return (
     <div className="flex gap-2 p-4 border-b bg-background overflow-x-auto">
       {categories.map((category) => (
