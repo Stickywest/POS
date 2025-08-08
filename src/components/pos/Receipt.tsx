@@ -5,12 +5,14 @@ interface ReceiptProps {
   orderNumber: string;
   cashierName: string;
   timestamp: string;
+  paymentMethod: 'cash' | 'mpesa' | 'booking.com';
 }
 
-export function Receipt({ items, orderNumber, cashierName, timestamp }: ReceiptProps) {
+export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMethod }: ReceiptProps) {
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const tax = subtotal * 0.16;
   const total = subtotal + tax;
+  const paymentLabel = paymentMethod === 'mpesa' ? 'M-Pesa' : (paymentMethod === 'booking.com' ? 'Booking.com' : 'Cash');
 
   const printReceipt = () => {
     const printWindow = window.open('', '', 'height=600,width=400');
@@ -61,6 +63,7 @@ export function Receipt({ items, orderNumber, cashierName, timestamp }: ReceiptP
           <div>Order #: ${orderNumber}</div>
           <div>Date: ${timestamp}</div>
           <div>Cashier: ${cashierName}</div>
+          <div>Payment: ${paymentLabel}</div>
         </div>
         
         <hr>

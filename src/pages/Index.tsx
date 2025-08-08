@@ -20,6 +20,7 @@ const Index = () => {
   const [activeCategory, setActiveCategory] = useState("");
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [currentTime, setCurrentTime] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<'cash' | 'mpesa' | 'booking.com'>("cash");
   const { toast } = useToast();
 
   // Redirect to auth if not logged in, or redirect admin to dashboard
@@ -102,27 +103,34 @@ const Index = () => {
     if (cartItems.length === 0) return;
     
     try {
-      const order = await createOrder(cartItems);
+      await createOrder(cartItems, paymentMethod);
       setCartItems([]);
     } catch (error) {
       // Error handling is done in useOrders hook
     }
   };
 
-  const handlePrintReceipt = () => {
+  const handlePrintReceipt = async () => {
     if (cartItems.length === 0) return;
-    
-    const orderNumber = `ORD-${Date.now()}`;
-    const timestamp = new Date().toLocaleString('en-KE');
-    
-    const { printReceipt } = Receipt({
-      items: cartItems,
-      orderNumber,
-      cashierName: cashier?.name || "Cashier",
-      timestamp
-    });
-    
-    printReceipt();
+
+    try {
+      const order = await createOrder(cartItems, paymentMethod);
+      const orderNumber = order.order_number || `ORD-${order.id?.slice(0, 8)}`;
+      const timestamp = new Date(order.created_at || Date.now()).toLocaleString('en-KE');
+
+      const { printReceipt } = Receipt({
+        items: cartItems,
+        orderNumber,
+        cashierName: cashier?.name || "Cashier",
+        timestamp,
+        paymentMethod,
+      });
+
+      printReceipt();
+      setCartItems([]);
+    } catch (error) {
+      // Error handling handled in hook toast
+    }
   };
 
   const handleSignOut = async () => {
@@ -189,6 +197,8 @@ const Index = () => {
             onRemoveItem={removeItem}
             onCheckout={handleCheckout}
             onPrintReceipt={handlePrintReceipt}
+            paymentMethod={paymentMethod}
+            onPaymentMethodChange={setPaymentMethod}
             loading={orderLoading}
           />
         </div>

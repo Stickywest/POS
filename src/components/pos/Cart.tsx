@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, CreditCard, Printer } from "lucide-react";
 import { ServiceItemType } from "./ServiceItem";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export interface CartItem extends ServiceItemType {
   quantity: number;
@@ -12,12 +14,14 @@ interface CartProps {
   items: CartItem[];
   onUpdateQuantity: (id: string, quantity: number) => void;
   onRemoveItem: (id: string) => void;
-  onCheckout: () => void;
-  onPrintReceipt: () => void;
+  onCheckout: () => Promise<void> | void;
+  onPrintReceipt: () => Promise<void> | void;
+  paymentMethod: 'cash' | 'mpesa' | 'booking.com';
+  onPaymentMethodChange: (value: 'cash' | 'mpesa' | 'booking.com') => void;
   loading?: boolean;
 }
 
-export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrintReceipt, loading = false }: CartProps) {
+export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrintReceipt, paymentMethod, onPaymentMethodChange, loading = false }: CartProps) {
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const tax = subtotal * 0.16; // 16% VAT
   const total = subtotal + tax;
@@ -104,7 +108,21 @@ export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrin
             </div>
           </div>
           
-          <div className="space-y-2">
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <Label htmlFor="payment-method">Payment method</Label>
+              <Select value={paymentMethod} onValueChange={onPaymentMethodChange}>
+                <SelectTrigger id="payment-method">
+                  <SelectValue placeholder="Select payment method" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="cash">Cash</SelectItem>
+                  <SelectItem value="mpesa">M-Pesa</SelectItem>
+                  <SelectItem value="booking.com">Booking.com</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
             <Button 
               onClick={onCheckout} 
               className="w-full" 
