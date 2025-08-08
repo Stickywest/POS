@@ -225,7 +225,8 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          menu_item_id: string | null
+          item_id: string | null
+          item_type: string
           name: string
           order_id: string | null
           price: number
@@ -235,7 +236,8 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
-          menu_item_id?: string | null
+          item_id?: string | null
+          item_type?: string
           name: string
           order_id?: string | null
           price: number
@@ -245,7 +247,8 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          menu_item_id?: string | null
+          item_id?: string | null
+          item_type?: string
           name?: string
           order_id?: string | null
           price?: number
@@ -253,13 +256,6 @@ export type Database = {
           total?: number
         }
         Relationships: [
-          {
-            foreignKeyName: "order_items_menu_item_id_fkey"
-            columns: ["menu_item_id"]
-            isOneToOne: false
-            referencedRelation: "menu_items"
-            referencedColumns: ["id"]
-          },
           {
             foreignKeyName: "order_items_order_id_fkey"
             columns: ["order_id"]

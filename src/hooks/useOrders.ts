@@ -8,6 +8,7 @@ export interface CartItem {
   name: string;
   price: number;
   quantity: number;
+  service_type?: 'per_night' | 'per_hour' | 'per_item';
 }
 
 export const useOrders = () => {
@@ -44,14 +45,24 @@ export const useOrders = () => {
       if (orderError) throw orderError;
 
       // Create order items
-      const orderItems = items.map(item => ({
-        order_id: order.id,
-        menu_item_id: item.id,
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity,
-        total: item.price * item.quantity,
-      }));
+      const orderItems = items.map(item => {
+        // Determine item_type based on service_type
+        const item_type =
+          item.service_type === 'per_night'
+            ? 'room'
+            : item.service_type === 'per_hour'
+            ? 'facility'
+            : 'menu_item';
+        return {
+          order_id: order.id,
+          item_id: item.id,
+          item_type,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          total: item.price * item.quantity,
+        };
+      });
 
       const { error: itemsError } = await supabase
         .from("order_items")
