@@ -10,7 +10,7 @@ import { UserManagement } from "@/components/admin/UserManagement";
 import { MenuManagement } from "@/components/admin/MenuManagement";
 import { SalesReport } from "@/components/admin/SalesReport";
 import { RoomManagement } from "@/components/admin/RoomManagement";
-import { LogOut, Users, ShoppingBag, TrendingUp, Menu, Hotel, BarChart, Settings } from "lucide-react";
+import { LogOut, Users, ShoppingBag, TrendingUp, Menu, Hotel, BarChart, Settings, Percent } from "lucide-react";
 
 const AdminDashboard = () => {
   const { user, cashier, signOut } = useAuth();
@@ -20,6 +20,7 @@ const AdminDashboard = () => {
     totalCashiers: 0,
     totalOrders: 0,
     totalRevenue: 0,
+    totalVAT: 0,
     todayOrders: 0
   });
   const [loading, setLoading] = useState(true);
@@ -49,13 +50,13 @@ const AdminDashboard = () => {
         .from("orders")
         .select("*", { count: 'exact', head: true });
 
-      // Fetch total revenue
+      // Fetch totals: revenue and VAT
       const { data: revenueData } = await supabase
         .from("orders")
-        .select("total_amount");
+        .select("total_amount, tax_amount");
 
       const totalRevenue = revenueData?.reduce((sum, order) => sum + Number(order.total_amount), 0) || 0;
-
+      const totalVAT = revenueData?.reduce((sum, order) => sum + Number(order.tax_amount || 0), 0) || 0;
       // Fetch today's orders
       const today = new Date().toISOString().split('T')[0];
       const { count: todayCount } = await supabase
@@ -68,6 +69,7 @@ const AdminDashboard = () => {
         totalCashiers: cashierCount || 0,
         totalOrders: orderCount || 0,
         totalRevenue,
+        totalVAT,
         todayOrders: todayCount || 0
       });
     } catch (error) {
@@ -157,6 +159,19 @@ const AdminDashboard = () => {
               <div className="text-2xl font-bold">KSh {stats.totalRevenue.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground">
                 All time revenue
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total VAT</CardTitle>
+              <Percent className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">KSh {stats.totalVAT.toLocaleString()}</div>
+              <p className="text-xs text-muted-foreground">
+                All time VAT collected
               </p>
             </CardContent>
           </Card>

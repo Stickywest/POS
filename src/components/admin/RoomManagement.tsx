@@ -248,6 +248,30 @@ export function RoomManagement() {
     }
   };
 
+  const handleDeleteFacility = async (id: string) => {
+    try {
+      const confirmDelete = window.confirm("Delete this facility? This action cannot be undone.");
+      if (!confirmDelete) return;
+      const { error } = await supabase
+        .from('facilities')
+        .delete()
+        .eq('id', id);
+      if (error) throw error;
+      toast({
+        title: "Deleted",
+        description: "Facility deleted successfully",
+      });
+      fetchFacilities();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to delete facility",
+        variant: "destructive",
+      });
+    }
+  };
+
+
   const resetRoomForm = () => {
     setRoomForm({
       room_number: "",
@@ -604,6 +628,13 @@ export function RoomManagement() {
                         }}
                       >
                         <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={() => handleDeleteFacility(facility.id)}
+                      >
+                        <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
                   </div>
