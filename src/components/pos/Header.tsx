@@ -13,11 +13,11 @@ export function Header({ currentTime, cashierName }: HeaderProps) {
         <div className="flex items-center gap-3">
           <img 
             src="/lovable-uploads/33ce00c3-d0ae-4973-a949-4ff0641ea756.png" 
-            alt="Jarika Watamu" 
+            alt="Watamu Breeze Limited" 
             className="h-10 w-10"
           />
           <div>
-            <h1 className="text-xl font-bold">Jarika Watamu</h1>
+            <h1 className="text-xl font-bold">Watamu Breeze Limited</h1>
             <p className="text-sm opacity-90">Point of Sale System</p>
           </div>
         </div>

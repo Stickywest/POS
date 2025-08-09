@@ -14,14 +14,14 @@ export function useAllServices() {
     const services: ServiceItemType[] = [];
     const allCategories = new Set<string>();
 
-    // Add menu items
+    // Add menu items - group under "Foods"
     menuItems.forEach(item => {
       services.push({
         ...item,
-        category: item.category,
+        category: 'Foods',
         service_type: 'per_item'
       });
-      allCategories.add(item.category);
+      allCategories.add('Foods');
     });
 
     // Add rooms

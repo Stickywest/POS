@@ -56,7 +56,6 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
           <div class="restaurant-name">WATAMU BREEZE LIMITED</div>
           <div>Watamu, Kenya</div>
           <div>Tel: +254 708919215</div>
-          <div>Powered by Akiliedge Solutions</div>
           <div class="receipt-title">RECEIPT</div>
         </div>
         
@@ -100,6 +99,7 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
           <div>Thank you for dining with us!</div>
           <div>Visit us again soon</div>
           <div style="margin-top: 10px;">www.jarikawatuamu.com</div>
+          <div style="margin-top: 8px;">Powered by Akiliedge Solutions</div>
         </div>
       </body>
       </html>
