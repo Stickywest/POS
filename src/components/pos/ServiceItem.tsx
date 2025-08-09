@@ -7,6 +7,7 @@ export interface ServiceItemType {
   name: string;
   price: number;
   category: string;
+  food_category?: string;
   type?: string;
   description?: string;
   image_url?: string;

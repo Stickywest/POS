@@ -14,7 +14,7 @@ import { LogOut, Loader2 } from "lucide-react";
 
 const Index = () => {
   const { user, cashier, loading: authLoading, signOut } = useAuth();
-  const { services, categories, loading: servicesLoading } = useAllServices();
+  const { services, categories, loading: servicesLoading, foodCategories } = useAllServices();
   const { createOrder, loading: orderLoading } = useOrders();
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("");
@@ -22,6 +22,7 @@ const Index = () => {
   const [currentTime, setCurrentTime] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<'cash' | 'mpesa' | 'booking.com'>("cash");
   const { toast } = useToast();
+  const [foodSubcategory, setFoodSubcategory] = useState<string>('All');
 
   // Redirect to auth if not logged in, or redirect admin to dashboard
   useEffect(() => {
@@ -39,6 +40,13 @@ const Index = () => {
     }
   }, [categories, activeCategory]);
 
+  // Reset food subcategory when switching to Foods
+  useEffect(() => {
+    if (activeCategory === 'Foods') {
+      setFoodSubcategory('All');
+    }
+  }, [activeCategory]);
+
   // Update current time
   useEffect(() => {
     const updateTime = () => {
@@ -55,7 +63,13 @@ const Index = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const filteredItems = services.filter(item => item.category === activeCategory);
+  const filteredItems = services.filter(item => {
+    if (item.category !== activeCategory) return false;
+    if (activeCategory === 'Foods' && foodSubcategory !== 'All') {
+      return item.food_category === foodSubcategory;
+    }
+    return true;
+  });
 
   const addToCart = (item: ServiceItemType) => {
     setCartItems(prev => {
@@ -152,11 +166,11 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <div className="flex items-center justify-between p-4 border-b">
-        <Header 
-          currentTime={currentTime} 
-          cashierName={cashier?.name || "Cashier"} 
-        />
+      <Header 
+        currentTime={currentTime} 
+        cashierName={cashier?.name || "Cashier"} 
+      />
+      <div className="px-4 py-2 border-b flex justify-end">
         <Button 
           variant="outline" 
           onClick={handleSignOut}
@@ -175,6 +189,13 @@ const Index = () => {
             activeCategory={activeCategory}
             onCategoryChange={setActiveCategory}
           />
+          {activeCategory === 'Foods' && (
+            <ServiceCategory
+              categories={['All', ...foodCategories]}
+              activeCategory={foodSubcategory}
+              onCategoryChange={setFoodSubcategory}
+            />
+          )}
           
           <div className="flex-1 overflow-auto p-6">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">

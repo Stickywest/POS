@@ -1,5 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { Clock, User, Settings, LogOut } from "lucide-react";
+import { Clock, User } from "lucide-react";
 
 interface HeaderProps {
   currentTime: string;
@@ -8,7 +7,7 @@ interface HeaderProps {
 
 export function Header({ currentTime, cashierName }: HeaderProps) {
   return (
-    <header className="bg-primary text-primary-foreground px-6 py-4 flex items-center justify-between">
+    <header className="bg-primary text-primary-foreground px-6 py-4 flex items-center justify-between w-full">
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-3">
           <img 
@@ -34,15 +33,6 @@ export function Header({ currentTime, cashierName }: HeaderProps) {
           <span>{cashierName}</span>
         </div>
         
-        <div className="flex gap-2">
-          <Button variant="secondary" size="sm">
-            <Settings className="h-4 w-4" />
-          </Button>
-          
-          <Button variant="secondary" size="sm">
-            <LogOut className="h-4 w-4" />
-          </Button>
-        </div>
       </div>
     </header>
   );

@@ -9,7 +9,7 @@ export function useAllServices() {
   
   const [allServices, setAllServices] = useState<ServiceItemType[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
-
+  const [foodCategories, setFoodCategories] = useState<string[]>([]);
   useEffect(() => {
     const services: ServiceItemType[] = [];
     const allCategories = new Set<string>();
@@ -19,6 +19,7 @@ export function useAllServices() {
       services.push({
         ...item,
         category: 'Foods',
+        food_category: item.category,
         service_type: 'per_item'
       });
       allCategories.add('Foods');
@@ -55,12 +56,14 @@ export function useAllServices() {
     });
 
     setAllServices(services);
-    setCategories(Array.from(allCategories));
+    setCategories(['Foods', 'Rooms', 'Facilities']);
+    setFoodCategories(menuCategories);
   }, [menuItems, rooms, facilities]);
 
   return {
     services: allServices,
     categories,
+    foodCategories,
     loading: menuLoading || servicesLoading
   };
 }
