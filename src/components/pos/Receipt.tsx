@@ -53,9 +53,10 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
       </head>
       <body>
         <div class="header">
-          <div class="restaurant-name">JARIKA WATAMU RESTAURANT</div>
+          <div class="restaurant-name">WATAMU BREEZE LIMITED</div>
           <div>Watamu, Kenya</div>
-          <div>Tel: +254-xxx-xxx-xxx</div>
+          <div>Tel: +254 708919215</div>
+          <div>Powered by Akiliedge Solutions</div>
           <div class="receipt-title">RECEIPT</div>
         </div>
         
