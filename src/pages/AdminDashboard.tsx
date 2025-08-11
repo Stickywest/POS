@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -89,9 +89,6 @@ const AdminDashboard = () => {
     navigate("/auth");
   };
 
-  const goToPOS = () => {
-    navigate("/pos");
-  };
 
   if (!user || !cashier) {
     return null;
@@ -109,9 +106,11 @@ const AdminDashboard = () => {
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <Button onClick={goToPOS} variant="outline">
-              <ShoppingBag className="h-4 w-4 mr-2" />
-              Open POS
+            <Button asChild variant="outline">
+              <Link to="/pos" aria-label="Open POS">
+                <ShoppingBag className="h-4 w-4 mr-2" />
+                Open POS
+              </Link>
             </Button>
             <Button onClick={handleSignOut} variant="outline">
               <LogOut className="h-4 w-4 mr-2" />
