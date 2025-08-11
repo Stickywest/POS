@@ -5,6 +5,7 @@ import { ServiceCategory } from "@/components/pos/ServiceCategory";
 import { ServiceItem, ServiceItemType } from "@/components/pos/ServiceItem";
 import { Cart, CartItem } from "@/components/pos/Cart";
 import { Receipt } from "@/components/pos/Receipt";
+import { EventDialog } from "@/components/pos/EventDialog";
 import { useAllServices } from "@/hooks/useAllServices";
 import { useOrders } from "@/hooks/useOrders";
 import { useAuth } from "@/contexts/AuthContext";
@@ -24,6 +25,7 @@ const Index = () => {
   const [mpesaRefCode, setMpesaRefCode] = useState<string>("");
   const { toast } = useToast();
   const [foodSubcategory, setFoodSubcategory] = useState<string>('All');
+  const [eventDialogOpen, setEventDialogOpen] = useState(false);
 
   // Redirect to auth if not logged in, or redirect admin to dashboard
   useEffect(() => {
@@ -173,7 +175,13 @@ const Index = () => {
         currentTime={currentTime} 
         cashierName={cashier?.name || "Cashier"} 
       />
-      <div className="px-4 py-2 border-b flex justify-end">
+      <div className="px-4 py-2 border-b flex justify-between">
+        <Button 
+          onClick={() => setEventDialogOpen(true)}
+          className="flex items-center gap-2"
+        >
+          New Event
+        </Button>
         <Button 
           variant="outline" 
           onClick={handleSignOut}
@@ -183,6 +191,7 @@ const Index = () => {
           Sign Out
         </Button>
       </div>
+      <EventDialog open={eventDialogOpen} onOpenChange={setEventDialogOpen} />
       
       <div className="flex-1 flex">
         {/* Services Section */}
