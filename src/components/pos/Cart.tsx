@@ -27,7 +27,7 @@ export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrin
   const total = subtotal + tax;
 
   return (
-    <Card className="h-full flex flex-col">
+    <Card className="h-full min-h-0 flex flex-col">
       <div className="p-4 border-b">
         <h2 className="text-lg font-semibold">Order Summary</h2>
       </div>
@@ -91,7 +91,7 @@ export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrin
       </div>
       
       {items.length > 0 && (
-        <div className="p-4 border-t space-y-3">
+        <div className="p-4 border-t space-y-3 sticky bottom-0 bg-card z-10">
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span>Subtotal:</span>
