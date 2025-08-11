@@ -145,6 +145,7 @@ const Index = () => {
       printReceipt();
       setCartItems([]);
       setMpesaRefCode("");
+    } catch (e) {
       // Error handling handled in hook toast
     }
   };
