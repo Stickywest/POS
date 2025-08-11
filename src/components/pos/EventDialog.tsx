@@ -16,8 +16,8 @@ interface EventDialogProps {
 export function EventDialog({ open, onOpenChange }: EventDialogProps) {
   const [eventName, setEventName] = useState("");
   const [peopleCount, setPeopleCount] = useState<number>(20);
-  const [daysCount, setDaysCount] = useState<number>(2);
-  const [deposit, setDeposit] = useState<string>("");
+  const [totalAmount, setTotalAmount] = useState<string>("");
+  const [amountPaid, setAmountPaid] = useState<string>("");
   const [paymentMethod, setPaymentMethod] = useState<'cash' | 'mpesa' | 'booking.com'>("cash");
   const [mpesaRef, setMpesaRef] = useState("");
   const { createOrder, loading } = useOrders();
@@ -26,16 +26,16 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
   const resetForm = () => {
     setEventName("");
     setPeopleCount(20);
-    setDaysCount(2);
-    setDeposit("");
+    setTotalAmount("");
+    setAmountPaid("");
     setPaymentMethod("cash");
     setMpesaRef("");
   };
 
   const buildItems = () => {
     const id = (typeof crypto !== 'undefined' && 'randomUUID' in crypto) ? crypto.randomUUID() : `${Date.now()}-0000-4000-8000-000000000000`;
-    const name = `Event Deposit - ${eventName || 'Special Event'} (${peopleCount} pax, ${daysCount} days)`;
-    const price = parseFloat(deposit || '0');
+    const name = `Event Payment - ${eventName || 'Special Event'} (${peopleCount} pax; Total ${totalAmount || '0'})`;
+    const price = parseFloat(amountPaid || '0');
     return [
       {
         id,
@@ -78,9 +78,9 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
     <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) resetForm(); }}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New Event Deposit</DialogTitle>
+          <DialogTitle>New Event Payment</DialogTitle>
           <DialogDescription>
-            Create a special event record with a one-time deposit. VAT is applied as normal.
+            Record an event payment with normal VAT. You can print a receipt after saving.
           </DialogDescription>
         </DialogHeader>
 
@@ -94,12 +94,12 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
             <Input id="people" type="number" min={1} value={peopleCount} onChange={(e) => setPeopleCount(parseInt(e.target.value || '0', 10))} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="days" className="text-right">Days</Label>
-            <Input id="days" type="number" min={1} value={daysCount} onChange={(e) => setDaysCount(parseInt(e.target.value || '0', 10))} className="col-span-3" />
+            <Label htmlFor="totalAmount" className="text-right">Total amount</Label>
+            <Input id="totalAmount" type="number" min={0} step="0.01" value={totalAmount} onChange={(e) => setTotalAmount(e.target.value)} placeholder="e.g. 100000" className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="deposit" className="text-right">Deposit amount</Label>
-            <Input id="deposit" type="number" min={0} step="0.01" value={deposit} onChange={(e) => setDeposit(e.target.value)} placeholder="e.g. 50000" className="col-span-3" />
+            <Label htmlFor="amountPaid" className="text-right">Amount paid</Label>
+            <Input id="amountPaid" type="number" min={0} step="0.01" value={amountPaid} onChange={(e) => setAmountPaid(e.target.value)} placeholder="e.g. 50000" className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label className="text-right">Payment</Label>
@@ -126,8 +126,8 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
 
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>Cancel</Button>
-          <Button onClick={() => handleSubmit(false)} disabled={loading || !deposit}>Collect deposit</Button>
-          <Button onClick={() => handleSubmit(true)} disabled={loading || !deposit}>Collect & Print</Button>
+          <Button onClick={() => handleSubmit(false)} disabled={loading || !amountPaid}>Record payment</Button>
+          <Button onClick={() => handleSubmit(true)} disabled={loading || !amountPaid}>Record & Print</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
