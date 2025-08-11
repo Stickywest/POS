@@ -42,7 +42,7 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
         name,
         price,
         quantity: 1,
-        service_type: 'per_item' as const,
+        service_type: 'custom' as const,
       },
     ];
   };

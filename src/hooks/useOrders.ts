@@ -8,7 +8,7 @@ export interface CartItem {
   name: string;
   price: number;
   quantity: number;
-  service_type?: 'per_night' | 'per_hour' | 'per_item';
+  service_type?: 'per_night' | 'per_hour' | 'per_item' | 'custom';
 }
 
 export const useOrders = () => {
@@ -53,16 +53,24 @@ export const useOrders = () => {
             ? 'room'
             : item.service_type === 'per_hour'
             ? 'facility'
+            : item.service_type === 'custom'
+            ? 'custom'
             : 'menu_item';
-        return {
+
+        const base: any = {
           order_id: order.id,
-          item_id: item.id,
           item_type,
           name: item.name,
           price: item.price,
           quantity: item.quantity,
           total: item.price * item.quantity,
         };
+
+        if (item_type !== 'custom') {
+          base.item_id = item.id;
+        }
+
+        return base;
       });
 
       const { error: itemsError } = await supabase
