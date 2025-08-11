@@ -21,6 +21,7 @@ const Index = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [currentTime, setCurrentTime] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<'cash' | 'mpesa' | 'booking.com'>("cash");
+  const [mpesaRefCode, setMpesaRefCode] = useState<string>("");
   const { toast } = useToast();
   const [foodSubcategory, setFoodSubcategory] = useState<string>('All');
 
@@ -117,9 +118,10 @@ const Index = () => {
     if (cartItems.length === 0) return;
     
     try {
-      await createOrder(cartItems, paymentMethod);
+      await createOrder(cartItems, paymentMethod, mpesaRefCode);
       setCartItems([]);
-    } catch (error) {
+      setMpesaRefCode("");
+    } catch (e) {
       // Error handling is done in useOrders hook
     }
   };
@@ -128,7 +130,7 @@ const Index = () => {
     if (cartItems.length === 0) return;
 
     try {
-      const order = await createOrder(cartItems, paymentMethod);
+      const order = await createOrder(cartItems, paymentMethod, mpesaRefCode);
       const orderNumber = order.order_number || `ORD-${order.id?.slice(0, 8)}`;
       const timestamp = new Date(order.created_at || Date.now()).toLocaleString('en-KE');
 
@@ -142,7 +144,7 @@ const Index = () => {
 
       printReceipt();
       setCartItems([]);
-    } catch (error) {
+      setMpesaRefCode("");
       // Error handling handled in hook toast
     }
   };
@@ -220,6 +222,8 @@ const Index = () => {
             onPrintReceipt={handlePrintReceipt}
             paymentMethod={paymentMethod}
             onPaymentMethodChange={setPaymentMethod}
+            mpesaRefCode={mpesaRefCode}
+            onMpesaRefCodeChange={setMpesaRefCode}
             loading={orderLoading}
           />
         </div>

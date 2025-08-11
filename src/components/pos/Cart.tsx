@@ -5,7 +5,7 @@ import { Minus, Plus, Trash2, CreditCard, Printer } from "lucide-react";
 import { ServiceItemType } from "./ServiceItem";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-
+import { Input } from "@/components/ui/input";
 export interface CartItem extends ServiceItemType {
   quantity: number;
 }
@@ -18,10 +18,12 @@ interface CartProps {
   onPrintReceipt: () => Promise<void> | void;
   paymentMethod: 'cash' | 'mpesa' | 'booking.com';
   onPaymentMethodChange: (value: 'cash' | 'mpesa' | 'booking.com') => void;
+  mpesaRefCode?: string;
+  onMpesaRefCodeChange?: (value: string) => void;
   loading?: boolean;
 }
 
-export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrintReceipt, paymentMethod, onPaymentMethodChange, loading = false }: CartProps) {
+export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrintReceipt, paymentMethod, onPaymentMethodChange, mpesaRefCode, onMpesaRefCodeChange, loading = false }: CartProps) {
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const tax = subtotal * 0.16; // 16% VAT
   const total = subtotal + tax;
@@ -122,6 +124,17 @@ export function Cart({ items, onUpdateQuantity, onRemoveItem, onCheckout, onPrin
                 </SelectContent>
               </Select>
             </div>
+            {paymentMethod === 'mpesa' && (
+              <div className="space-y-1">
+                <Label htmlFor="mpesa-ref">M-Pesa reference code</Label>
+                <Input
+                  id="mpesa-ref"
+                  placeholder="e.g. QFV123ABC4"
+                  value={mpesaRefCode || ''}
+                  onChange={(e) => onMpesaRefCodeChange?.(e.target.value)}
+                />
+              </div>
+            )}
 
             <Button 
               onClick={onCheckout} 

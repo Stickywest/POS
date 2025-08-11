@@ -270,6 +270,7 @@ export type Database = {
           cashier_id: string | null
           created_at: string
           id: string
+          mpesa_ref_code: string | null
           order_number: string
           payment_method: string | null
           status: string | null
@@ -282,6 +283,7 @@ export type Database = {
           cashier_id?: string | null
           created_at?: string
           id?: string
+          mpesa_ref_code?: string | null
           order_number: string
           payment_method?: string | null
           status?: string | null
@@ -294,6 +296,7 @@ export type Database = {
           cashier_id?: string | null
           created_at?: string
           id?: string
+          mpesa_ref_code?: string | null
           order_number?: string
           payment_method?: string | null
           status?: string | null
