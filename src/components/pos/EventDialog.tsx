@@ -52,7 +52,7 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
     if (!items[0].price || items[0].price <= 0) return;
 
     try {
-      const order = await createOrder(items as any, paymentMethod, paymentMethod === 'mpesa' ? mpesaRef : undefined);
+      const order = await createOrder(items as any, paymentMethod, paymentMethod === 'mpesa' ? mpesaRef : undefined, { pricesIncludeTax: true });
 
       if (print) {
         const orderNumber = order.order_number || `ORD-${order.id?.slice(0, 8)}`;
@@ -63,6 +63,7 @@ export function EventDialog({ open, onOpenChange }: EventDialogProps) {
           cashierName: cashier?.name || 'Cashier',
           timestamp,
           paymentMethod,
+          pricesIncludeTax: true,
         });
         printReceipt();
       }

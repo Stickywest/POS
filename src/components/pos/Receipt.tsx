@@ -6,12 +6,14 @@ interface ReceiptProps {
   cashierName: string;
   timestamp: string;
   paymentMethod: 'cash' | 'mpesa' | 'booking.com';
+  pricesIncludeTax?: boolean;
 }
 
-export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMethod }: ReceiptProps) {
-  const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const tax = subtotal * 0.16;
-  const total = subtotal + tax;
+export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMethod, pricesIncludeTax = false }: ReceiptProps) {
+  const sum = items.reduce((s, item) => s + (item.price * item.quantity), 0);
+  const subtotal = pricesIncludeTax ? sum / 1.16 : sum;
+  const tax = pricesIncludeTax ? sum - subtotal : subtotal * 0.16;
+  const total = pricesIncludeTax ? sum : subtotal + tax;
   const paymentLabel = paymentMethod === 'mpesa' ? 'M-Pesa' : (paymentMethod === 'booking.com' ? 'Booking.com' : 'Cash');
 
   const printReceipt = () => {

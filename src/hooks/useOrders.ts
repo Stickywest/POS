@@ -16,7 +16,7 @@ export const useOrders = () => {
   const { cashier } = useAuth();
   const { toast } = useToast();
 
-  const createOrder = async (items: CartItem[], paymentMethod: string = "cash", mpesaRefCode?: string) => {
+  const createOrder = async (items: CartItem[], paymentMethod: string = "cash", mpesaRefCode?: string, options?: { pricesIncludeTax?: boolean }) => {
     if (!cashier) {
       throw new Error("No cashier logged in");
     }
@@ -24,9 +24,18 @@ export const useOrders = () => {
     setLoading(true);
     try {
       // Calculate totals
-      const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-      const taxAmount = subtotal * 0.16; // 16% VAT
-      const totalAmount = subtotal + taxAmount;
+      const sum = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      let subtotal: number, taxAmount: number, totalAmount: number;
+
+      if (options?.pricesIncludeTax) {
+        totalAmount = sum;
+        subtotal = totalAmount / 1.16;
+        taxAmount = totalAmount - subtotal;
+      } else {
+        subtotal = sum;
+        taxAmount = subtotal * 0.16; // 16% VAT
+        totalAmount = subtotal + taxAmount;
+      }
 
       // Create order
       const { data: order, error: orderError } = await supabase
