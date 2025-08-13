@@ -9,16 +9,22 @@ interface ReceiptProps {
   pricesIncludeTax?: boolean;
 }
 
-export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMethod, pricesIncludeTax = false }: ReceiptProps) {
+export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMethod, pricesIncludeTax = true }: ReceiptProps) {
   const sum = items.reduce((s, item) => s + (item.price * item.quantity), 0);
-  const subtotal = pricesIncludeTax ? sum / 1.16 : sum;
-  const tax = pricesIncludeTax ? sum - subtotal : subtotal * 0.16;
-  const total = pricesIncludeTax ? sum : subtotal + tax;
+  
+  // VAT Calculation
+  const subtotal = sum / 1.16;
+  const tax = sum - subtotal;
+  const total = sum;
+
   const paymentLabel = paymentMethod === 'mpesa' ? 'M-Pesa' : (paymentMethod === 'booking.com' ? 'Booking.com' : 'Cash');
 
   const printReceipt = () => {
     const printWindow = window.open('', '', 'height=600,width=400');
     if (!printWindow) return;
+
+    // QR Code with thank you message
+    const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=Thank+You!+Welcome+Back+Again!&margin=0`;
 
     const receiptHTML = `
       <!DOCTYPE html>
@@ -48,6 +54,16 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
           }
           .footer { text-align: center; margin-top: 20px; font-size: 10px; }
           hr { border: none; border-top: 1px dashed #000; margin: 10px 0; }
+          .qr-code { 
+            margin: 10px auto; 
+            width: 80px; 
+            height: 80px; 
+            display: block;
+          }
+          .qr-caption {
+            font-size: 10px;
+            margin-top: 4px;
+          }
           @media print {
             body { margin: 0; }
           }
@@ -77,7 +93,7 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
               <span>KSh ${(item.price * item.quantity).toFixed(2)}</span>
             </div>
             <div style="font-size: 10px; color: #666;">
-              @ KSh ${item.price.toFixed(2)} ${item.service_type ? 'per ' + item.service_type.replace('per_', '') : 'each'}
+              @ KSh ${item.price.toFixed(2)} ${item.service_type ? 'per ' + item.service_type.replace('per_', '') : 'each'} (VAT included)
             </div>
           `).join('')}
         </div>
@@ -85,7 +101,7 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
         <hr>
         
         <div class="item-row">
-          <span>Subtotal:</span>
+          <span>Subtotal (excl. VAT):</span>
           <span>KSh ${subtotal.toFixed(2)}</span>
         </div>
         <div class="item-row">
@@ -93,13 +109,15 @@ export function Receipt({ items, orderNumber, cashierName, timestamp, paymentMet
           <span>KSh ${tax.toFixed(2)}</span>
         </div>
         <div class="total-row">
-          <span>TOTAL:</span>
+          <span>TOTAL (VAT inclusive):</span>
           <span>KSh ${total.toFixed(2)}</span>
         </div>
         
         <div class="footer">
-          <div>Thank you for dining with us!</div>
-          <div>Visit us again soon</div>
+          <img src="${qrCodeUrl}" class="qr-code" alt="Thank You QR Code" />
+          <div class="qr-caption">Scan for a thank you message!</div>
+          <div>We appreciate your stay with us!</div>
+          <div>Looking forward to hosting you again</div>
           <div style="margin-top: 10px;">www.jarikawatuamu.com</div>
           <div style="margin-top: 8px;">Powered by Akiliedge Solutions</div>
         </div>

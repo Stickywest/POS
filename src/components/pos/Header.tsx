@@ -17,7 +17,7 @@ export function Header({ currentTime, cashierName }: HeaderProps) {
           />
           <div>
             <h1 className="text-xl font-bold">Watamu Breeze Limited</h1>
-            <p className="text-sm opacity-90">Point of Sale System</p>
+            <p className="text-sm opacity-90">POS System</p>
           </div>
         </div>
       </div>
